@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import java.util.List;
 
 public interface ShowRepository extends JpaRepository<Show, Long> {
+
     List<Show> findByMovie(Movie movie);
 
     @Query("""
@@ -17,5 +18,7 @@ JOIN FETCH s.movie
 """)
     List<Show> findAllWithMovie();
     List<Show> findByMovie_Title(String title);
-    List<Show> findByMovie_TitleContaining_PriceGreaterThan(String title, double price);
-}
+    List<Show> findByMovie_TitleContainingAndPriceGreaterThan(
+            String title,
+            double price
+    );}

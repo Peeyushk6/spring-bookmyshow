@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@RequestMapping("/movies")
 public class MovieController {
     private final MovieService movieService;
     private final ShowService showService;
@@ -21,28 +22,22 @@ public class MovieController {
         this.showService = showService;
     }
 
-    @GetMapping("/movies")
-    public List<Movie> getAllMovies(){
-        return movieService.findAllMovies();
-    }
-
-    @PostMapping("/movies")
-    public MovieResponse createMovie(@Valid @RequestBody CreateMovieRequest request){
+    @PostMapping
+    public MovieResponse createMovie(
+            @Valid @RequestBody CreateMovieRequest request
+    ){
         return movieService.createMovie(request);
     }
 
-    @PostMapping("/shows")
-    public ShowResponse createShow(@Valid @RequestBody CreateShowRequest createShowRequest){
-        return showService.createShow(createShowRequest);
+    @GetMapping("/{movieId}")
+    public MovieResponse getMovie(
+            @PathVariable Long movieId
+    ){
+        return movieService.getMovie(movieId);
     }
 
-    @GetMapping("/movies/{movieId}/shows")
-    public List<ShowResponse> getShows(@PathVariable("movieId") long movieId){
-        return showService.getShowsByMovie(movieId);
-    }
-
-    @GetMapping("/persistence/{movieId}")
-    public Movie testPersistence(@PathVariable("movieId") long movieId){
-        return movieService.testPersistenceContext(movieId);
+    @GetMapping
+    public List<MovieResponse> getAllMovies(){
+        return movieService.getAllMovies();
     }
 }
