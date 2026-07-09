@@ -8,3 +8,18 @@
 /dataSources.local.xml
 # Editor-based HTTP Client requests
 /httpRequests/
+
+# Maven
+target/
+
+# IntelliJ
+.idea/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# OS
+Thumbs.db
