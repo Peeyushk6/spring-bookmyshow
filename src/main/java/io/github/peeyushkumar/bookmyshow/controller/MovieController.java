@@ -1,10 +1,7 @@
 package io.github.peeyushkumar.bookmyshow.controller;
 
 import io.github.peeyushkumar.bookmyshow.dto.request.CreateMovieRequest;
-import io.github.peeyushkumar.bookmyshow.dto.request.CreateShowRequest;
 import io.github.peeyushkumar.bookmyshow.dto.response.MovieResponse;
-import io.github.peeyushkumar.bookmyshow.dto.response.ShowResponse;
-import io.github.peeyushkumar.bookmyshow.model.Movie;
 import io.github.peeyushkumar.bookmyshow.service.MovieService;
 import io.github.peeyushkumar.bookmyshow.service.ShowService;
 import jakarta.validation.Valid;
@@ -15,6 +12,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/movies")
 public class MovieController {
+
     private final MovieService movieService;
     private final ShowService showService;
     public MovieController(MovieService movieService, ShowService showService){

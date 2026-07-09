@@ -1,7 +1,5 @@
 package io.github.peeyushkumar.bookmyshow.cache;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import io.github.peeyushkumar.bookmyshow.model.Movie;
+import io.github.peeyushkumar.bookmyshow.entity.Movie;
 import io.github.peeyushkumar.bookmyshow.util.CacheConstants;
 import io.github.peeyushkumar.bookmyshow.util.RedisKeys;
 

@@ -1,44 +1,35 @@
 package io.github.peeyushkumar.bookmyshow.dto.request;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Positive;
 
+
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Future;
+import jakarta.validation.constraints.NotNull;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@Getter
+@Setter
 public class CreateShowRequest {
-    private long movieId;
 
-    @NotBlank(message = "Start time is required")
-    private String startTime;
+    @NotNull
+    private Long movieId;
 
-    @Positive(message = "Price should be greater than 0")
-    private double price;
+    @NotNull
+    private Long theatreId;
 
-    public CreateShowRequest(long movieId, String startTime, double price) {
-        this.movieId = movieId;
-        this.startTime = startTime;
-        this.price = price;
-    }
+    @NotNull
+    private Long screenId;
 
-    public long getMovieId() {
-        return movieId;
-    }
+    @Future
+    @NotNull
+    private LocalDateTime startTime;
 
-    public void setMovieId(long movieId) {
-        this.movieId = movieId;
-    }
+    @NotNull
+    @DecimalMin(value = "0.0", inclusive = false)
+    private BigDecimal price;
 
-    public String getStartTime() {
-        return startTime;
-    }
-
-    public void setStartTime(String startTime) {
-        this.startTime = startTime;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
-    }
 }

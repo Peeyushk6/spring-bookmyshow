@@ -1,31 +1,26 @@
 package io.github.peeyushkumar.bookmyshow.dto.response;
 
+import lombok.Builder;
+import lombok.Getter;
+
+import java.time.LocalDateTime;
+
+@Getter
+@Builder
 public class ShowResponse {
-    private String title;
-    private String startTime;
-    private double price;
 
-    public String getStartTime() {
-        return startTime;
-    }
+    private Long id;
 
-    public void setStartTime(String startTime) {
-        this.startTime = startTime;
-    }
+    private Long movieId;
 
-    public double getPrice() {
-        return price;
-    }
+    private String movieTitle;
 
-    public String getTitle() {
-        return title;
-    }
+    private Long screenId;
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+    private String screenName;
 
-    public void setPrice(double price) {
-        this.price = price;
-    }
+    private LocalDateTime startTime;
+
+    private LocalDateTime endTime;
+
 }

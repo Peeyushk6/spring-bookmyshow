@@ -1,113 +1,41 @@
 package io.github.peeyushkumar.bookmyshow.dto.request;
 
-import io.github.peeyushkumar.bookmyshow.enums.Certificate;
-import io.github.peeyushkumar.bookmyshow.enums.Genre;
-import io.github.peeyushkumar.bookmyshow.enums.Language;
+import io.github.peeyushkumar.bookmyshow.enums.MovieCertificate;
+import io.github.peeyushkumar.bookmyshow.enums.MovieGenre;
+import io.github.peeyushkumar.bookmyshow.enums.MovieLanguage;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDate;
 
+@Getter
+@Setter
 public class CreateMovieRequest {
 
-    @NotBlank
-    @Size(max = 100)
+    @NotBlank(message = "Movie title is required.")
     private String title;
 
-    @Size(max = 500)
-    private String description;
-
-    @NotNull
-    @Positive
+    @NotNull(message = "Movie duration is required.")
     private Integer durationInMinutes;
 
-    @NotNull
-    private Genre genre;
+    @NotNull(message = "Language is required.")
+    private MovieLanguage language;
 
-    @NotNull
-    private Language language;
+    @NotNull(message = "Genre is required.")
+    private MovieGenre genre;
 
-    @NotNull
-    private Certificate certificate;
+    @NotNull(message = "Certificate is required.")
+    private MovieCertificate certificate;
 
-    @NotNull
+    @NotNull(message = "Release date is required.")
     private LocalDate releaseDate;
+
+    private String description;
 
     private String posterUrl;
 
     private String trailerUrl;
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public Integer getDurationInMinutes() {
-        return durationInMinutes;
-    }
-
-    public void setDurationInMinutes(Integer durationInMinutes) {
-        this.durationInMinutes = durationInMinutes;
-    }
-
-    public Genre getGenre() {
-        return genre;
-    }
-
-    public void setGenre(Genre genre) {
-        this.genre = genre;
-    }
-
-    public Language getLanguage() {
-        return language;
-    }
-
-    public void setLanguage(Language language) {
-        this.language = language;
-    }
-
-    public Certificate getCertificate() {
-        return certificate;
-    }
-
-    public void setCertificate(Certificate certificate) {
-        this.certificate = certificate;
-    }
-
-    public LocalDate getReleaseDate() {
-        return releaseDate;
-    }
-
-    public void setReleaseDate(LocalDate releaseDate) {
-        this.releaseDate = releaseDate;
-    }
-
-    public String getPosterUrl() {
-        return posterUrl;
-    }
-
-    public void setPosterUrl(String posterUrl) {
-        this.posterUrl = posterUrl;
-    }
-
-    public String getTrailerUrl() {
-        return trailerUrl;
-    }
-
-    public void setTrailerUrl(String trailerUrl) {
-        this.trailerUrl = trailerUrl;
-    }
 }
