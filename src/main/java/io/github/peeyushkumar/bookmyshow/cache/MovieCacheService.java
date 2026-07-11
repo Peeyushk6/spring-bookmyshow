@@ -1,4 +1,5 @@
 package io.github.peeyushkumar.bookmyshow.cache;
+import io.github.peeyushkumar.bookmyshow.dto.response.MovieResponse;
 import io.github.peeyushkumar.bookmyshow.entity.Movie;
 import io.github.peeyushkumar.bookmyshow.util.CacheConstants;
 import io.github.peeyushkumar.bookmyshow.util.RedisKeys;
@@ -24,8 +25,8 @@ public class MovieCacheService {
     /**
      * Stores a movie in Redis with a TTL of 10 minutes.
      */
-    public void save(Movie movie){
-        try{
+    public void save(MovieResponse movie) {
+        try {
             redisTemplate.opsForValue().set(
                     RedisKeys.movie(movie.getId()),
                     movie,
@@ -33,32 +34,25 @@ public class MovieCacheService {
             );
 
             logger.info("Movie cached successfully. movieId={}", movie.getId());
-        }
-        catch (Exception ex){
+
+        } catch (Exception ex) {
+
             logger.warn(
                     "Unable to cache movie. movieId={}",
                     movie.getId(),
                     ex
             );
         }
-
     }
 
     /**
      * Retrieves a movie from Redis.
      */
-    public Optional<Movie> get(Long movieId){
+    public Optional<MovieResponse> get(Long movieId) {
+
         String key = RedisKeys.movie(movieId);
 
         Object value = redisTemplate.opsForValue().get(key);
-
-        System.out.println("KEY = " + key);
-
-        System.out.println("VALUE = " + value);
-
-        if (value != null) {
-            System.out.println("TYPE = " + value.getClass());
-        }
 
         if (value == null) {
 
@@ -69,8 +63,7 @@ public class MovieCacheService {
 
         logger.info("Cache HIT. movieId={}", movieId);
 
-        return Optional.of((Movie) value);
-
+        return Optional.of((MovieResponse) value);
     }
 
     /**

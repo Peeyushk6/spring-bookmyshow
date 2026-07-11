@@ -2,6 +2,7 @@ package io.github.peeyushkumar.bookmyshow.controller;
 
 import io.github.peeyushkumar.bookmyshow.dto.request.CreateMovieRequest;
 import io.github.peeyushkumar.bookmyshow.dto.response.MovieResponse;
+import io.github.peeyushkumar.bookmyshow.dto.update_request.UpdateMovieRequest;
 import io.github.peeyushkumar.bookmyshow.service.MovieService;
 import io.github.peeyushkumar.bookmyshow.service.ShowService;
 import jakarta.validation.Valid;
@@ -37,5 +38,13 @@ public class MovieController {
     @GetMapping
     public List<MovieResponse> getAllMovies(){
         return movieService.getAllMovies();
+    }
+
+    @PatchMapping("/{id}")
+    public MovieResponse updateMovie(
+            @PathVariable Long id,
+            @RequestBody @Valid UpdateMovieRequest request
+            ){
+        return movieService.updateMovie(id, request);
     }
 }

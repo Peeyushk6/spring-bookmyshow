@@ -4,6 +4,7 @@ import io.github.peeyushkumar.bookmyshow.cache.MovieCacheService;
 import io.github.peeyushkumar.bookmyshow.common.exception.ResourceNotFoundException;
 import io.github.peeyushkumar.bookmyshow.dto.request.CreateMovieRequest;
 import io.github.peeyushkumar.bookmyshow.dto.response.MovieResponse;
+import io.github.peeyushkumar.bookmyshow.dto.update_request.UpdateMovieRequest;
 import io.github.peeyushkumar.bookmyshow.mapper.MovieMapper;
 import io.github.peeyushkumar.bookmyshow.entity.Movie;
 import io.github.peeyushkumar.bookmyshow.repository.MovieRepository;
@@ -18,35 +19,35 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-
 public class MovieService {
-    @Autowired
-    private JdbcTemplate jdbcTemplate;
 
     private static final Logger logger =
             LoggerFactory.getLogger(MovieService.class);
+
     private final MovieRepository movieRepository;
     private final MovieCacheService movieCacheService;
     private final MovieMapper movieMapper;
 
     public MovieService(MovieRepository movieRepository,
                         MovieCacheService movieCacheService,
-                        MovieMapper movieMapper){
-        this.movieCacheService = movieCacheService;
+                        MovieMapper movieMapper) {
         this.movieRepository = movieRepository;
+        this.movieCacheService = movieCacheService;
         this.movieMapper = movieMapper;
     }
 
-    private Movie getMovieOrThrow(Long movieId){
+    private Movie getMovieOrThrow(Long movieId) {
         return movieRepository.findById(movieId)
-                .orElseThrow(() -> new ResourceNotFoundException("Movie", movieId));
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Movie", movieId));
     }
 
     /*
      * Create Movie
-     **/
+     */
     @Transactional
-    public MovieResponse createMovie(CreateMovieRequest createMovieRequest){
+    public MovieResponse createMovie(CreateMovieRequest createMovieRequest) {
+
         Movie movie = movieMapper.toEntity(createMovieRequest);
 
         Movie savedMovie = movieRepository.save(movie);
@@ -57,44 +58,69 @@ public class MovieService {
     }
 
     /*
-     * Get Movie By Id
      * Cache Aside Pattern
-     **/
+     */
     @Transactional(readOnly = true)
-    public MovieResponse getMovie(Long movieId){
+    public MovieResponse getMovie(Long movieId) {
 
+        Optional<MovieResponse> cachedMovie =
+                movieCacheService.get(movieId);
 
-        String db = jdbcTemplate.queryForObject(
-                "SELECT DATABASE()",
-                String.class
-        );
-
-        logger.info("Current DB={}", db);
-        Optional<Movie> cachedMovie = movieCacheService.get(movieId);
-
-        if(cachedMovie.isPresent()){
-            logger.info("Cache HIT. movieId={}",movieId);
-            return movieMapper.toResponse(cachedMovie.get());
-
+        if (cachedMovie.isPresent()) {
+            logger.info("Returning movie from cache. movieId={}", movieId);
+            return cachedMovie.get();
         }
 
-        logger.info("Cache MISS. Fetching from MYSQL. movieId={}",movieId);
-
-        logger.info("Looking for movieId={}", movieId);
-        logger.info("Movies in DB={}", movieRepository.findAll().size());
+        logger.info("Cache MISS. Fetching from MySQL. movieId={}", movieId);
 
         Movie movie = getMovieOrThrow(movieId);
 
-        movieCacheService.save(movie);
-        return movieMapper.toResponse(movie);
+        MovieResponse response = movieMapper.toResponse(movie);
+
+        movieCacheService.save(response);
+
+        return response;
     }
 
     /*
      * Get All Movies
-     * */
+     */
     @Transactional(readOnly = true)
-    public List<MovieResponse> getAllMovies(){
-        List<Movie> movies = movieRepository.findAll();
-        return movieMapper.toResponseList(movies);
+    public List<MovieResponse> getAllMovies() {
+
+        return movieMapper.toResponseList(
+                movieRepository.findAll()
+        );
+    }
+
+    /*
+     * Update Movie
+     */
+    @Transactional
+    public MovieResponse updateMovie(Long movieId,
+                                     UpdateMovieRequest request) {
+
+        Movie movie = getMovieOrThrow(movieId);
+
+        movieMapper.updateMovie(request, movie);
+
+        /*
+         * save() is optional because Hibernate Dirty Checking
+         * will automatically flush changes.
+         */
+        Movie updatedMovie = movieRepository.save(movie);
+
+        /*
+         * Cache Aside Pattern
+         *
+         * Update DB
+         * ↓
+         * Evict Cache
+         * ↓
+         * Next GET rebuilds cache
+         */
+        movieCacheService.evict(updatedMovie.getId());
+
+        return movieMapper.toResponse(updatedMovie);
     }
 }
