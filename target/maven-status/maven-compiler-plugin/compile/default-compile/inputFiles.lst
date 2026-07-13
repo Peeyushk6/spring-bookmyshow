@@ -1,7 +1,0 @@
-/Users/peeyush.singh/Documents/JAVA/spring-bookmyshow/src/main/java/io/github/peeyushkumar/bookmyshow/BookMyShowApplication.java
-/Users/peeyush.singh/Documents/JAVA/spring-bookmyshow/src/main/java/io/github/peeyushkumar/bookmyshow/controller/MovieController.java
-/Users/peeyush.singh/Documents/JAVA/spring-bookmyshow/src/main/java/io/github/peeyushkumar/bookmyshow/dto/request/CreateMovieRequest.java
-/Users/peeyush.singh/Documents/JAVA/spring-bookmyshow/src/main/java/io/github/peeyushkumar/bookmyshow/dto/response/MovieResponse.java
-/Users/peeyush.singh/Documents/JAVA/spring-bookmyshow/src/main/java/io/github/peeyushkumar/bookmyshow/model/Movie.java
-/Users/peeyush.singh/Documents/JAVA/spring-bookmyshow/src/main/java/io/github/peeyushkumar/bookmyshow/repository/MovieRepository.java
-/Users/peeyush.singh/Documents/JAVA/spring-bookmyshow/src/main/java/io/github/peeyushkumar/bookmyshow/service/MovieService.java
